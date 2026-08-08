@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد أحمد — مطور واجهات أمامية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['"Noto Kufi Arabic"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; }
+        
+        ::selection {
+            background: rgba(37, 99, 235, 0.3);
+            color: #eff6ff;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e40af; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+        .hero-gradient {
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(30, 64, 175, 0.08) 0%, transparent 50%);
+        }
+
+        .grid-bg {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .img-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .img-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.7s ease;
+        }
+        .img-shine:hover::after {
+            left: 120%;
+        }
+
+        .glow-line {
+            background: linear-gradient(90deg, transparent, #2563eb, transparent);
+            height: 1px;
+        }
+
+        .skill-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        .float-anim-delay { animation: float 6s ease-in-out 2s infinite; }
+
+        .status-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse-ring 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .timeline-line {
+            background: linear-gradient(to bottom, #2563eb, rgba(37, 99, 235, 0.1));
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa, #2563eb, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-active {
+            color: #60a5fa;
+        }
+
+        .project-overlay {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 50%, transparent 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-light {
+            background: rgba(37, 99, 235, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 font-arabic overflow-x-hidden">
+
+    <!-- Grid Background -->
+    <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="backdrop-filter: blur(12px);">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center shadow-lg shadow-brand-600/25 group-hover:shadow-brand-600/40 transition-shadow">
+                    <span class="text-white font-bold text-sm">م</span>
+                </div>
+                <span class="text-white font-semibold text-sm hidden sm:block">محمد أحمد</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#hero" class="nav-link nav-active px-4 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors">الرئيسية</a>
+                <a href="#about" class="nav-link px-4 py-2 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">عنّي</a>
+                <a href="#skills" class="nav-link px-4 py-2 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">المهارات</a>
+                <a href="#projects" class="nav-link px-4 py-2 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">المشاريع</a>
+                <a href="#experience" class="nav-link px-4 py-2 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">الخبرات</a>
+                <a href="#contact" class="nav-link px-4 py-2 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">تواصل</a>
+            </div>
+
+            <!-- CTA + Mobile -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-medium px-5 py-2.5 rounded-lg transition-colors shadow-lg shadow-brand-600/20">
+                    <span>تواصل معي</span>
+                    <span class="iconify" data-icon="lucide:send" data-width="14"></span>
+                </a>
+                <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 transition-colors">
+                    <span class="iconify text-white" data-icon="lucide:menu" data-width="18"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 bg-slate-950/95" style="backdrop-filter: blur(16px);">
+            <div class="px-6 py-4 flex flex-col gap-1">
+                <a href="#hero" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-brand-400 transition-colors">الرئيسية</a>
+                <a href="#about" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">عنّي</a>
+                <a href="#skills" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">المهارات</a>
+                <a href="#projects" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">المشاريع</a>
+                <a href="#experience" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">الخبرات</a>
+                <a href="#contact" class="mobile-link px-4 py-3 text-sm rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors">تواصل معي</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center hero-gradient pt-16">
+        <!-- Decorative Elements -->
+        <div class="absolute top-1/4 right-1/4 w-72 h-72 bg-brand-600/10 rounded-full blur-[100px] float-anim"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-brand-800/10 rounded-full blur-[120px] float-anim-delay"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12 md:gap-16">
+            <!-- Text Content -->
+            <div class="flex-1 text-center md:text-right">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2.5 bg-brand-600/10 border border-brand-500/20 rounded-full px-4 py-2 mb-8">
+                    <span class="relative w-2 h-2 rounded-full bg-green-500 status-dot"></span>
+                    <span class="text-brand-300 text-xs font-medium">متاح للعمل الحر</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
+                    مرحباً، أنا
+                    <br>
+                    <span class="text-gradient">محمد أحمد</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-8 max-w-xl mx-auto md:mx-0">
+                    مطور واجهات أمامية بخبرة <span class="text-brand-400 font-semibold">+4 سنوات</span> في بناء تطبيقات ويب حديثة وسريعة بتجربة مستخدم استثنائية
+                </p>
+
+                <!-- Quick Stats -->
+                <div class="flex items-center justify-center md:justify-start gap-8 mb-10">
+                    <div>
+                        <div class="text-2xl font-bold text-white">+50</div>
+                        <div class="text-xs text-slate-500 mt-1">مشروع منجز</div>
+                    </div>
+                    <div class="w-px h-10 bg-white/10"></div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">+4</div>
+                        <div class="text-xs text-slate-500 mt-1">سنوات خبرة</div>
+                    </div>
+                    <div class="w-px h-10 bg-white/10"></div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">+30</div>
+                        <div class="text-xs text-slate-500 mt-1">عميل سعيد</div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                    <a href="#projects" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40 hover:-translate-y-0.5">
+                        <span>شاهد أعمالي</span>
+                        <span class="iconify" data-icon="lucide:arrow-down-left" data-width="16"></span>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto flex items-center justify-center gap-2 border border-white/10 hover:border-brand-500/40 hover:bg-brand-600/5 text-white text-sm font-medium px-8 py-3.5 rounded-xl transition-all">
+                        <span class="iconify" data-icon="lucide:download" data-width="16"></span>
+                        <span>تحميل السيرة الذاتية</span>
+                    </a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex items-center justify-center md:justify-start gap-3 mt-10">
+                    <a href="#" class="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 hover:bg-brand-600/5 transition-all">
+                        <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 hover:bg-brand-600/5 transition-all">
+                        <span class="iconify" data-icon="mdi:linkedin" data-width="18"></span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 hover:bg-brand-600/5 transition-all">
+                        <span class="iconify" data-icon="mdi:twitter" data-width="18"></span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg border border-white/10 flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 hover:bg-brand-600/5 transition-all">
+                        <span class="iconify" data-icon="mdi:telegram" data-width="18"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="flex-shrink-0 relative">
+                <!-- Decorative ring -->
+                <div class="absolute -inset-4 rounded-full border border-brand-500/20 animate-spin" style="animation-duration: 20s;"></div>
+                <div class="absolute -inset-8 rounded-full border border-brand-500/10" style="animation: spin 30s linear infinite reverse;"></div>
+                
+                <!-- Glow -->
+                <div class="absolute inset-0 rounded-full bg-brand-600/20 blur-2xl scale-110"></div>
+                
+                <!-- Image Container -->
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full border-2 border-brand-500/30 overflow-hidden">
+                    <img src="https://picsum.photos/seed/devportrait2024/400/400.jpg" alt="محمد أحمد" class="w-full h-full object-cover">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/40 to-transparent"></div>
+                </div>
+
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-2 -right-2 glass rounded-xl px-4 py-2.5 flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600/20 flex items-center justify-center">
+                        <span class="iconify text-brand-400" data-icon="lucide:code-2" data-width="16"></span>
+                    </div>
+                    <div>
+                        <div class="text-white text-xs font-semibold">Frontend</div>
+                        <div class="text-slate-500 text-[10px]">Developer</div>
+                    </div>
+                </div>
+
+                <!-- Floating Badge 2 -->
+                <div class="absolute -top-2 -left-2 glass rounded-xl px-3 py-2 float-anim-delay">
+                    <div class="flex items-center gap-1.5">
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="12"></span>
+                        <span class="text-white text-xs font-semibold">4.9</span>
+                        <span class="text-slate-500 text-[10px]">تقييم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-slate-600 text-[10px] uppercase tracking-widest">اسحب للأسفل</span>
+            <span class="iconify text-slate-600" data-icon="lucide:chevron-down" data-width="16"></span>
+        </div>
+    </section>
+
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">تعرّف عليّ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">من أنا؟</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-brand-600/5 rounded-3xl blur-2xl"></div>
+                    <div class="relative rounded-2xl overflow-hidden border border-white/5">
+                        <img src="https://picsum.photos/seed/workspace-blue/700/500.jpg" alt="مساحة العمل" class="w-full h-80 lg:h-96 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 right-6 left-6">
+                            <div class="glass rounded-xl p-4 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-brand-600/20 flex items-center justify-center flex-shrink-0">
+                                    <span class="iconify text-brand-400" data-icon="lucide:heart-handshake" data-width="22"></span>
+                                </div>
+                                <div>
+                                    <div class="text-white text-sm font-semibold">شغف بالتطوير</div>
+                                    <div class="text-slate-400 text-xs mt-0.5">أحول الأفكار إلى تجارب رقمية مميزة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-6">مطور يهتم بالتفاصيل وعشاق تجربة المستخدم</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        أنا محمد أحمد، مطور واجهات أمامية من الرياض. بدأت رحلتي في عالم البرمجة من أكثر من 4 سنوات، وخلال هذه الفترة عملت على مشاريع متنوعة لشركات ناشئة ومؤسسات كبيرة.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-8">
+                        أؤمن أن التصميم الجيد ليس فقط أن يبدو جميلاً، بل يجب أن يكون وظيفياً وسريعاً ومتاحاً للجميع. أستخدم أحدث التقنيات لبناء منتجات ويب تقدم تجربة مستخدم استثنائية.
+                    </p>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="glass-light rounded-xl p-4">
+                            <div class="text-slate-500 text-xs mb-1">الاسم</div>
+                            <div class="text-white text-sm font-medium">محمد أحمد</div>
+                        </div>
+                        <div class="glass-light rounded-xl p-4">
+                            <div class="text-slate-500 text-xs mb-1">الموقع</div>
+                            <div class="text-white text-sm font-medium">الرياض، السعودية</div>
+                        </div>
+                        <div class="glass-light rounded-xl p-4">
+                            <div class="text-slate-500 text-xs mb-1">البريد</div>
+                            <div class="text-brand-400 text-sm font-medium">mohammed@dev.sa</div>
+                        </div>
+                        <div class="glass-light rounded-xl p-4">
+                            <div class="text-slate-500 text-xs mb-1">التعليم</div>
+                            <div class="text-white text-sm font-medium">بكالوريوس حاسب آلي</div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors group">
+                        <span>لنتحدث عن مشروعك</span>
+                        <span class="iconify group-hover:-translate-x-1 transition-transform" data-icon="lucide:arrow-left" data-width="16"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">القدرات التقنية</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">المهارات والأدوات</h2>
+                <p class="text-slate-500 text-sm mt-4 max-w-xl mx-auto">أمتلك مجموعة متينة من المهارات التقنية التي تمكنني من بناء تطبيقات ويب عالية الأداء</p>
+            </div>
+
+            <!-- Skills Categories -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <!-- Frontend -->
+                <div class="glass rounded-2xl p-6 card-hover group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center mb-5 group-hover:bg-brand-600/20 transition-colors">
+                        <span class="iconify text-brand-400" data-icon="lucide:layout" data-width="22"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-4">واجهات أمامية</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">React.js</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Next.js</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">TypeScript</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Vue.js</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Sass</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="glass rounded-2xl p-6 card-hover group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center mb-5 group-hover:bg-brand-600/20 transition-colors">
+                        <span class="iconify text-brand-400" data-icon="lucide:wrench" data-width="22"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-4">الأدوات والبيئات</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Git & GitHub</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">VS Code</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Figma</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Docker</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Vercel</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">npm / pnpm</span>
+                    </div>
+                </div>
+
+                <!-- Other -->
+                <div class="glass rounded-2xl p-6 card-hover group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center mb-5 group-hover:bg-brand-600/20 transition-colors">
+                        <span class="iconify text-brand-400" data-icon="lucide:sparkles" data-width="22"></span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-4">مهارات إضافية</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">REST APIs</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">GraphQL</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Responsive</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">SEO</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Accessibility</span>
+                        <span class="px-3 py-1.5 bg-brand-600/10 border border-brand-500/15 text-brand-300 text-xs rounded-lg">Performance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Bars -->
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm text-white font-medium">React / Next.js</span>
+                        <span class="text-xs text-brand-400 font-medium">95%</span>
+                    </div>
+                    <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-l from-brand-400 to-brand-600 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm text-white font-medium">TypeScript</span>
+                        <span class="text-xs text-brand-400 font-medium">90%</span>
+                    </div>
+                    <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-l from-brand-400 to-brand-600 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm text-white font-medium">Tailwind CSS</span>
+                        <span class="text-xs text-brand-400 font-medium">92%</span>
+                    </div>
+                    <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-l from-brand-400 to-brand-600 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm text-white font-medium">Vue.js</span>
+                        <span class="text-xs text-brand-400 font-medium">80%</span>
+                    </div>
+                    <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-l from-brand-400 to-brand-600 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm text-white font-medium">UI/UX Design</span>
+                        <span class="text-xs text-brand-400 font-medium">75%</span>
+                    </div>
+                    <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                        <div class="skill-bar h-full bg-gradient-to-l from-brand-400 to-brand-600 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">أعمالي المميزة</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">المشاريع</h2>
+                <p class="text-slate-500 text-sm mt-4 max-w-xl mx-auto">مجموعة مختارة من المشاريع التي عملت عليها والتي تعكس مستوى الجودة الذي أقدمه</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex items-center justify-center gap-2 mb-12 flex-wrap">
+                <button class="filter-btn active px-5 py-2 text-xs font-medium rounded-lg transition-all bg-brand-600 text-white" data-filter="all">الكل</button>
+                <button class="filter-btn px-5 py-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white border border-white/10 hover:border-white/20" data-filter="web">تطبيقات ويب</button>
+                <button class="filter-btn px-5 py-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white border border-white/10 hover:border-white/20" data-filter="mobile">متجاوب</button>
+                <button class="filter-btn px-5 py-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white border border-white/10 hover:border-white/20" data-filter="design">تصميم</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card glass rounded-2xl overflow-hidden card-hover group" data-category="web">
+                    <div class="relative h-56 overflow-hidden img-shine">
+                        <img src="https://picsum.photos/seed/ecommerce-blue/700/400.jpg" alt="منصة تجارة إلكترونية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-3 py-1 bg-brand-600/90 text-white text-[10px] font-medium rounded-full">React</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur text-white text-[10px] font-medium rounded-full">Next.js</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-semibold text-lg mb-2">منصة تجارة إلكترونية</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">منصة تسوق متكاملة مع نظام دفع، سلة مشتريات، لوحة تحكم للمدير، وتحسينات SEO متقدمة.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                                </a>
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="lucide:external-link" data-width="16"></span>
+                                </a>
+                            </div>
+                            <span class="text-slate-600 text-xs">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass rounded-2xl overflow-hidden card-hover group" data-category="web">
+                    <div class="relative h-56 overflow-hidden img-shine">
+                        <img src="https://picsum.photos/seed/dashboard-app/700/400.jpg" alt="لوحة تحكم تحليلية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-3 py-1 bg-brand-600/90 text-white text-[10px] font-medium rounded-full">Vue.js</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur text-white text-[10px] font-medium rounded-full">Chart.js</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-semibold text-lg mb-2">لوحة تحكم تحليلية</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">لوحة تحكم تفاعلية لعرض البيانات والإحصائيات مع رسوم بيانية ديناميكية وتقارير قابلة للتصدير.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                                </a>
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="lucide:external-link" data-width="16"></span>
+                                </a>
+                            </div>
+                            <span class="text-slate-600 text-xs">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glass rounded-2xl overflow-hidden card-hover group" data-category="mobile">
+                    <div class="relative h-56 overflow-hidden img-shine">
+                        <img src="https://picsum.photos/seed/fitness-app-blue/700/400.jpg" alt="تطبيق لياقة بدنية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-3 py-1 bg-brand-600/90 text-white text-[10px] font-medium rounded-full">React Native</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur text-white text-[10px] font-medium rounded-full">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-semibold text-lg mb-2">تطبيق لياقة بدنية</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">تطبيق متجاوب لتتبع التمارين الرياضية والسعرات الحرارية مع نظام اشتراكات ومجتمع مستخدمين.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                                </a>
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="lucide:external-link" data-width="16"></span>
+                                </a>
+                            </div>
+                            <span class="text-slate-600 text-xs">2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card glass rounded-2xl overflow-hidden card-hover group" data-category="design">
+                    <div class="relative h-56 overflow-hidden img-shine">
+                        <img src="https://picsum.photos/seed/saas-landing/700/400.jpg" alt="موقع SaaS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-3 py-1 bg-brand-600/90 text-white text-[10px] font-medium rounded-full">Figma</span>
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur text-white text-[10px] font-medium rounded-full">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-white font-semibold text-lg mb-2">موقع خدمة SaaS</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">تصميم وتطوير صفحة هبوط لخدمة برمجية مع رسوم متحركة وتجربة مستخدم سلسة ومعدل تحويل عالي.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                                </a>
+                                <a href="#" class="text-slate-500 hover:text-brand-400 transition-colors">
+                                    <span class="iconify" data-icon="lucide:external-link" data-width="16"></span>
+                                </a>
+                            </div>
+                            <span class="text-slate-600 text-xs">2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== EXPERIENCE SECTION ===== -->
+    <section id="experience" class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">المسيرة المهنية</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">الخبرات العملية</h2>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute right-6 top-0 bottom-0 w-px timeline-line"></div>
+
+                <!-- Experience 1 -->
+                <div class="relative pr-16 pb-12 group">
+                    <!-- Dot -->
+                    <div class="absolute right-4 top-1 w-5 h-5 rounded-full border-2 border-brand-500 bg-slate-950 group-hover:bg-brand-600 transition-colors z-10"></div>
+                    
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-brand-600/10 border border-brand-500/15 text-brand-400 text-[10px] font-medium rounded-full">2022 — الآن</span>
+                            <span class="text-slate-500 text-xs">دوام كامل</span>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg mb-1">مطور واجهات أمامية أول</h3>
+                        <p class="text-brand-400 text-sm font-medium mb-3">شركة تقنية رائدة — الرياض</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">قيادة فريق تطوير الواجهات الأمامية، بناء architecture لمشاريع كبيرة باستخدام Next.js و TypeScript، وتحسين أداء التطبيقات بنسبة 40%.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">Next.js</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">TypeScript</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">Leadership</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative pr-16 pb-12 group">
+                    <div class="absolute right-4 top-1 w-5 h-5 rounded-full border-2 border-brand-500/50 bg-slate-950 group-hover:bg-brand-600 transition-colors z-10"></div>
+                    
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-slate-400 text-[10px] font-medium rounded-full">2021 — 2022</span>
+                            <span class="text-slate-500 text-xs">دوام كامل</span>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg mb-1">مطور واجهات أمامية</h3>
+                        <p class="text-brand-400 text-sm font-medium mb-3">شركة ناشئة في مجال التعليم — جدة</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">تطوير منصة تعليمية تفاعلية من الصفر باستخدام React، بناء نظام إدارة محتوى، وتطبيق مبدأ التصميم المتجاوب.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">React</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">Redux</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">REST API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="relative pr-16 pb-12 group">
+                    <div class="absolute right-4 top-1 w-5 h-5 rounded-full border-2 border-brand-500/30 bg-slate-950 group-hover:bg-brand-600 transition-colors z-10"></div>
+                    
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-slate-400 text-[10px] font-medium rounded-full">2020 — 2021</span>
+                            <span class="text-slate-500 text-xs">عمل حر</span>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg mb-1">مطور ويب مستقل</h3>
+                        <p class="text-brand-400 text-sm font-medium mb-3">عمل حر — عن بُعد</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">تنفيذ مشاريع متنوعة لعملاء من مختلف المجالات عبر منصات العمل الحر، بناء مواقع شخصية وتجارية وتطبيقات ويب صغيرة.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">HTML/CSS</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">JavaScript</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">WordPress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 4 -->
+                <div class="relative pr-16 group">
+                    <div class="absolute right-4 top-1 w-5 h-5 rounded-full border-2 border-brand-500/20 bg-slate-950 group-hover:bg-brand-600 transition-colors z-10"></div>
+                    
+                    <div class="glass rounded-2xl p-6 card-hover">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-white/5 border border-white/10 text-slate-400 text-[10px] font-medium rounded-full">2019 — 2020</span>
+                            <span class="text-slate-500 text-xs">تدريب</span>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg mb-1">متدرب تطوير ويب</h3>
+                        <p class="text-brand-400 text-sm font-medium mb-3">وكالة رقمية — الرياض</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">تعلم أساسيات تطوير الويب والمشاركة في مشاريع حقيقية تحت إشراف مطورين محترفين، وتعلم أفضل الممارسات في الكود النظيف.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">HTML</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">CSS</span>
+                            <span class="text-[10px] text-slate-500 bg-white/5 px-2.5 py-1 rounded">jQuery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">آراء العملاء</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">ماذا يقولون عني؟</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"محمد مطور استثنائي، حوّل فكرتنا إلى منصة احترافية تفوقت على توقعاتنا. التسليم كان في الموعد والجودة عالية جداً."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person1-ar/80/80.jpg" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-white text-sm font-medium">أحمد الخالدي</div>
+                            <div class="text-slate-500 text-xs">مؤسس شركة تقنية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"التعامل مع محمد كان تجربة ممتازة. يفهم المتطلبات بسرعة وينفذها بدقة عالية. أنصح بالتعامل معه بشدة."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person2-ar/80/80.jpg" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-white text-sm font-medium">سارة العتيبي</div>
+                            <div class="text-slate-500 text-xs">مديرة منتج</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"أعاد بناء موقعنا القديم بشكل كامل وأصبح أسرع 3 مرات. محمد يهتم بأدق التفاصيل والنتيجة تتكلم عن نفسها."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person3-ar/80/80.jpg" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-white text-sm font-medium">خالد الشمري</div>
+                            <div class="text-slate-500 text-xs">صاحب متجر إلكتروني</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="relative py-24">
+        <div class="glow-line w-full mb-24"></div>
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-brand-400 text-xs font-medium uppercase tracking-widest">تواصل معي</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 tracking-tight">لنعمل معاً</h2>
+                <p class="text-slate-500 text-sm mt-4 max-w-xl mx-auto">لديك مشروع أو فكرة تود تنفيذها؟ أنا جاهز لمساعدتك في تحويلها إلى واقع رقمي</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="glass rounded-2xl p-5 card-hover group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600/20 transition-colors">
+                                <span class="iconify text-brand-400" data-icon="lucide:mail" data-width="18"></span>
+                            </div>
+                            <div>
+                                <div class="text-slate-500 text-xs mb-0.5">البريد الإلكتروني</div>
+                                <div class="text-white text-sm font-medium">mohammed@dev.sa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5 card-hover group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600/20 transition-colors">
+                                <span class="iconify text-brand-400" data-icon="lucide:phone" data-width="18"></span>
+                            </div>
+                            <div>
+                                <div class="text-slate-500 text-xs mb-0.5">رقم الجوال</div>
+                                <div class="text-white text-sm font-medium" dir="ltr">+966 5X XXX XXXX</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-5 card-hover group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600/20 transition-colors">
+                                <span class="iconify text-brand-400" data-icon="lucide:map-pin" data-width="18"></span>
+                            </div>
+                            <div>
+                                <div class="text-slate-500 text-xs mb-0.5">الموقع</div>
+                                <div class="text-white text-sm font-medium">الرياض، المملكة العربية السعودية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <span class="iconify" data-icon="mdi:linkedin" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <span class="iconify" data-icon="mdi:twitter" data-width="18"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-brand-400 hover:border-brand-500/30 transition-all">
+                            <span class="iconify" data-icon="mdi:whatsapp" data-width="18"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3">
+                    <form id="contactForm" class="glass rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-xs text-slate-400 font-medium mb-2 block">الاسم الكامل</label>
+                                <input type="text" required placeholder="مثال: أحمد محمد" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 transition-all">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 font-medium mb-2 block">البريد الإلكتروني</label>
+                                <input type="email" required placeholder="example@email.com" dir="ltr" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 transition-all text-left">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 font-medium mb-2 block">نوع الخدمة</label>
+                            <select required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white transition-all appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2364748b%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: left 12px center;">
+                                <option value="" disabled selected class="bg-slate-900">اختر نوع الخدمة</option>
+                                <option value="web" class="bg-slate-900">تطوير موقع ويب</option>
+                                <option value="app" class="bg-slate-900">تطبيق ويب تفاعلي</option>
+                                <option value="redesign" class="bg-slate-900">إعادة تصميم موقع</option>
+                                <option value="consult" class="bg-slate-900">استشارة تقنية</option>
+                                <option value="other" class="bg-slate-900">أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 font-medium mb-2 block">تفاصيل المشروع</label>
+                            <textarea required rows="5" placeholder="اكتب تفاصيل مشروعك هنا..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40">
+                            <span>إرسال الرسالة</span>
+                            <span class="iconify" data-icon="lucide:send" data-width="16"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
+                        <span class="text-white font-bold text-xs">م</span>
+                    </div>
+                    <span class="text-white font-semibold text-sm">محمد أحمد</span>
+                </div>
+
+                <!-- Copyright -->
+                <p class="text-slate-600 text-xs">
+                    © 2024 محمد أحمد. جميع الحقوق محفوظة. صُمم بـ <span class="text-brand-500">♥</span> في الرياض
+                </p>
+
+                <!-- Back to top -->
+                <a href="#hero" class="flex items-center gap-2 text-slate-500 hover:text-brand-400 text-xs transition-colors group">
+                    <span>العودة للأعلى</span>
+                    <span class="iconify group-hover:-translate-y-0.5 transition-transform" data-icon="lucide:arrow-up" data-width="14"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 left-6 right-6 sm:left-auto sm:right-6 sm:w-96 z-50 glass rounded-xl p-4 flex items-center gap-3 border border-green-500/20">
+        <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+            <span class="iconify text-green-400" data-icon="lucide:check-circle" data-width="20"></span>
+        </div>
+        <div>
+            <div class="text-white text-sm font-medium">تم الإرسال بنجاح!</div>
+            <div class="text-slate-400 text-xs mt-0.5">سأرد عليك في أقرب وقت ممكن</div>
+        </div>
+    </div>
+
+
+    <script>
+        // ===== Mobile Menu Toggle =====
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.querySelector('.iconify').setAttribute('data-icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+                menuBtn.querySelector('.iconify').setAttribute('data-icon', 'lucide:menu');
+            });
+        });
+
+
+        // ===== Navbar Background on Scroll =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(2, 6, 23, 0.85)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+
+        // ===== Active Nav Link on Scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active', 'text-brand-400');
+                link.classList.add('text-slate-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('nav-active', 'text-brand-400');
+                    link.classList.remove('text-slate-400');
+                }
+            });
+        });
+
+
+        // ===== Project Filter =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'active');
+                    b.classList.add('text-slate-400', 'border', 'border-white/10');
+                });
+                btn.classList.add('bg-brand-600', 'text-white', 'active');
+                btn.classList.remove('text-slate-400', 'border', 'border-white/10');
+
+                const filter = btn.dataset.filter;
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        requestAnimationFrame(() => {
+                            card.style.transition = 'all 0.4s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        });
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+
+        // ===== Contact Form =====
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Show toast
+            toast.classList.add('show');
+
+            // Reset form
+            contactForm.reset();
+
+            // Hide toast after 4s
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        });
+
+
+        // ===== Scroll Reveal Animation =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Apply to cards and sections
+        document.querySelectorAll('.glass, .card-hover, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+
+        // Skill bars animation
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.skill-bar');
+                    bars.forEach((bar, i) => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        bar.style.transition = `width 1s cubic-bezier(0.4, 0, 0.2, 1) ${i * 0.15}s`;
+                        requestAnimationFrame(() => {
+                            bar.style.width = width;
+                        });
+                    });
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const skillSection = document.querySelector('#skills');
+        if (skillSection) skillObserver.observe(skillSection);
+    </script>
+</body>
+</html>
